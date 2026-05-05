@@ -1,4 +1,4 @@
-module github.com/Biththalbrainztechs/go_boiler_plate
+module github.com/BrainzTechs/venue_management_go_backend
 
 go 1.24.2
 

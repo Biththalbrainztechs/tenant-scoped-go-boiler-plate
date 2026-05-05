@@ -5,7 +5,7 @@ import (
 	"embed"
 	"fmt"
 
-	"github.com/Biththalbrainztechs/go_boiler_plate/internal/adapter/config"
+	"github.com/BrainzTechs/venue_management_go_backend/internal/adapter/config"
 	"github.com/Masterminds/squirrel"
 	"github.com/golang-migrate/migrate/v4"
 	_ "github.com/golang-migrate/migrate/v4/database/postgres"

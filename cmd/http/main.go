@@ -5,8 +5,8 @@ import (
 	"log/slog"
 	"os"
 
-	"github.com/Biththalbrainztechs/go_boiler_plate/internal/adapter/config"
-	"github.com/Biththalbrainztechs/go_boiler_plate/internal/adapter/storage/postgres"
+	"github.com/BrainzTechs/venue_management_go_backend/internal/adapter/config"
+	"github.com/BrainzTechs/venue_management_go_backend/internal/adapter/storage/postgres"
 )
 
 func main() {

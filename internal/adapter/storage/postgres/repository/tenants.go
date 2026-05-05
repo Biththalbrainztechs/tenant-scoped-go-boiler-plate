@@ -4,16 +4,16 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/partypalace/venue/domain"
-	"github.com/partypalace/venue/internal/db"
+	"github.com/BrainzTechs/venue_management_go_backend/internal/adapter/storage/postgres"
+	"github.com/BrainzTechs/venue_management_go_backend/internal/core/domain"
 )
 
 type TenantRepository struct {
-	DB *db.DB
+	DB *postgres.DB
 }
 
-func NewTenantRepository(d *db.DB) *TenantRepository {
-	return &TenantRepository{DB: d}
+func NewTenantRepository(db *postgres.DB) *TenantRepository {
+	return &TenantRepository{DB: db}
 }
 
 func (r *TenantRepository) CreateTenant(ctx context.Context, tenant *domain.Tenant) (*domain.Tenant, error) {

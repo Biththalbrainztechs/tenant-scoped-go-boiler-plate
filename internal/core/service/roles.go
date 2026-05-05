@@ -3,8 +3,8 @@ package service
 import (
 	"context"
 
-	"github.com/Biththalbrainztechs/go_boiler_plate/internal/core/domain"
-	"github.com/Biththalbrainztechs/go_boiler_plate/internal/core/port"
+	"github.com/BrainzTechs/venue_management_go_backend/internal/core/domain"
+	"github.com/BrainzTechs/venue_management_go_backend/internal/core/port"
 )
 
 type RoleService struct {

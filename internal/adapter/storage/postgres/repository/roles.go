@@ -3,10 +3,9 @@ package repository
 import (
 	"context"
 
+	"github.com/BrainzTechs/venue_management_go_backend/internal/adapter/storage/postgres"
+	"github.com/BrainzTechs/venue_management_go_backend/internal/core/domain"
 	sq "github.com/Masterminds/squirrel"
-
-	"github.com/Biththalbrainztechs/go_boiler_plate/internal/adapter/storage/postgres"
-	"github.com/Biththalbrainztechs/go_boiler_plate/internal/core/domain"
 )
 
 // github.com/Biththalbrainztechs/go_boiler_plate
