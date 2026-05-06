@@ -9,6 +9,8 @@ import (
 
 type UserRepository interface {
 	CreateUser(ctx context.Context, in *domain.User) (*domain.User, error)
+	GetTenantAdmin(ctx context.Context, login domain.Login) (*domain.BasicDetails, error)
+	GetPlatformUser(ctx context.Context, login domain.Login) (*domain.BasicDetails, error)
 }
 
 type UserService interface {

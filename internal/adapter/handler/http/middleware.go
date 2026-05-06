@@ -1,6 +1,10 @@
 package http
 
 import (
+	"strings"
+
+	"github.com/BrainzTechs/venue_management_go_backend/internal/core/domain"
+	"github.com/BrainzTechs/venue_management_go_backend/internal/core/port"
 	"github.com/gin-gonic/gin"
 )
 
@@ -24,55 +28,54 @@ func CORSMiddleware() gin.HandlerFunc {
 		c.Next()
 	}
 }
+func authMiddleware(token port.TokenService, store port.SessionStore) gin.HandlerFunc {
+	return func(ctx *gin.Context) {
 
-// func authMiddleware(token port.TokenService, store port.SessionStore) gin.HandlerFunc {
-// 	return func(ctx *gin.Context) {
+		authorizationHeader := ctx.GetHeader(authorizationHeaderKey)
+		isEmpty := len(authorizationHeader) == 0
 
-// 		authorizationHeader := ctx.GetHeader(authorizationHeaderKey)
-// 		isEmpty := len(authorizationHeader) == 0
+		if isEmpty {
+			handleAbort(ctx, domain.ErrEmptyAuthorizationHeader)
+			return
 
-// 		if isEmpty {
-// 			handleAbort(ctx, domain.ErrEmptyAuthorizationHeader)
-// 			return
+		}
 
-// 		}
+		fields := strings.Fields(authorizationHeader)
 
-// 		fields := strings.Fields(authorizationHeader)
+		isValid := len(fields) == 2
 
-// 		isValid := len(fields) == 2
+		if !isValid {
+			handleAbort(ctx, domain.ErrInvalidAuthorizationHeader)
+			return
+		}
+		currentAuthorizationtype := fields[0]
 
-// 		if !isValid {
-// 			handleAbort(ctx, domain.ErrInvalidAuthorizationHeader)
-// 			return
-// 		}
-// 		currentAuthorizationtype := fields[0]
+		if currentAuthorizationtype != authorizationType {
+			handleAbort(ctx, domain.ErrInvalidAuthorizationType)
+			return
 
-// 		if currentAuthorizationtype != authorizationType {
-// 			handleAbort(ctx, domain.ErrInvalidAuthorizationType)
-// 			return
+		}
+		accessToken := fields[1]
 
-// 		}
-// 		accessToken := fields[1]
+		payload, err := token.VerifyAccessToken(accessToken)
 
-// 		payload, err := token.VerifyAccessToken(accessToken)
+		if err != nil {
+			handleAbort(ctx, err)
+			return
 
-// 		if err != nil {
-// 			handleAbort(ctx, err)
-// 			return
+		}
+		ctx.Set(authorizationPayloadKey, payload)
 
-// 		}
-// 		ctx.Set(authorizationPayloadKey, payload)
+		// Try to load user state from session store using sessionID from JWT (optional cache)
+		if store != nil && payload.SessionID != [16]byte{} {
+			sessionState, err := store.Load(ctx.Request.Context(), payload.SessionID.String())
+			// Only use session if valid and matches JWT sessionID
+			if err == nil && sessionState != nil && sessionState.SessionID == payload.SessionID {
+				ctx.Set(sessionContextKey, sessionState)
+			}
+		}
 
-// 		// Try to load user state from session store using sessionID from JWT (optional cache)
-// 		if store != nil && payload.SessionID != [16]byte{} {
-// 			sessionState, err := store.Load(ctx.Request.Context(), payload.SessionID.String())
-// 			// Only use session if valid and matches JWT sessionID
-// 			if err == nil && sessionState != nil && sessionState.SessionID == payload.SessionID {
-// 				ctx.Set(sessionContextKey, sessionState)
-// 			}
-// 		}
+		ctx.Next()
 
-// 		ctx.Next()
-
-// 	}
-// }
+	}
+}

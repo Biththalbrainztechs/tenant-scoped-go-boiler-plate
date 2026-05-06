@@ -25,6 +25,7 @@ func (s *TenantService) CreateTenant(ctx context.Context, req dto.CreateTenantRe
 		req.ContactEmail,
 		req.ContactPhone,
 		req.ContactPersonName,
+		req.CreatedBy,
 	)
 	if err != nil {
 		return nil, err

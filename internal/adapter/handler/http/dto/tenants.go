@@ -16,6 +16,7 @@ type CreateTenantRequest struct {
 	ContactEmail               string  `json:"contact_email"                 binding:"required,email"`
 	ContactPhone               string  `json:"contact_phone"                 binding:"required"`
 	ContactPersonName          *string `json:"contact_person_name"`
+	CreatedBy                  uuid.UUID
 }
 type TenantResponse struct {
 	ID                         uuid.UUID               `json:"id"`

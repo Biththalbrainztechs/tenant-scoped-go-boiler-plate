@@ -6,8 +6,10 @@ import (
 	"log/slog"
 	"os"
 
+	auth "github.com/BrainzTechs/venue_management_go_backend/internal/adapter/auth/jwt"
 	"github.com/BrainzTechs/venue_management_go_backend/internal/adapter/config"
 	"github.com/BrainzTechs/venue_management_go_backend/internal/adapter/handler/http"
+	"github.com/BrainzTechs/venue_management_go_backend/internal/adapter/sessionstore"
 	"github.com/BrainzTechs/venue_management_go_backend/internal/adapter/storage/postgres"
 	"github.com/BrainzTechs/venue_management_go_backend/internal/adapter/storage/postgres/repository"
 	"github.com/BrainzTechs/venue_management_go_backend/internal/core/service"
@@ -33,9 +35,23 @@ func main() {
 
 	slog.Info("Successfully connected to the database", "db", config.DB.Connection)
 
+	tokenService, err := auth.New(config.Token)
+	if err != nil {
+		slog.Error("Error initializing token service", "error", err)
+		os.Exit(1)
+	}
+	sessionStore, err := sessionstore.New(config.Session)
+	if err != nil {
+		slog.Error("Error initializing token service", "error", err)
+		os.Exit(1)
+	}
+
 	userRepo := repository.NewUserRepository(db)
 	userService := service.NewUserService(userRepo)
 	userHandler := http.NewUserHandler(userService)
+
+	authService := service.NewAuthService(userRepo, tokenService)
+	authHandler := http.NewAuthHandler(authService)
 
 	tenantRepo := repository.NewTenantRepository(db)
 	tenantService := service.NewTenantService(tenantRepo)
@@ -43,8 +59,11 @@ func main() {
 
 	router, err := http.NewRouter(
 		config,
+		sessionStore,
+		tokenService,
 		*userHandler,
-		*tenantHandler)
+		*tenantHandler,
+		*authHandler)
 	if err != nil {
 		slog.Error("Error initializing router", "error", err)
 		os.Exit(1)

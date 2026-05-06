@@ -51,6 +51,7 @@ func NewTenant(
 	contactEmail string,
 	contactPhone string,
 	contactPersonName *string,
+	createdBy uuid.UUID,
 ) (*Tenant, error) {
 	if legalName == "" {
 		return nil, fmt.Errorf("legal name is required")
@@ -74,6 +75,6 @@ func NewTenant(
 		ContactEmail:               contactEmail,
 		ContactPhone:               contactPhone,
 		ContactPersonName:          contactPersonName,
-		CreatedBy:                  uuid.MustParse("6acdfb46-1ef6-4c4f-a29c-1ac4b5891230"),
+		CreatedBy:                  createdBy,
 	}, nil
 }
