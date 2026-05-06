@@ -31,6 +31,7 @@ func (r *TenantRepository) CreateTenant(ctx context.Context, tenant *domain.Tena
 			"contact_email",
 			"contact_phone",
 			"contact_person_name",
+			"created_by",
 		).
 		Values(
 			tenant.LegalName,
@@ -44,6 +45,7 @@ func (r *TenantRepository) CreateTenant(ctx context.Context, tenant *domain.Tena
 			tenant.ContactEmail,
 			tenant.ContactPhone,
 			tenant.ContactPersonName,
+			tenant.CreatedBy,
 		).
 		Suffix(`RETURNING
 			id, legal_name, trade_name`).

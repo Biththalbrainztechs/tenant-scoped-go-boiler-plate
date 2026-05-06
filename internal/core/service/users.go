@@ -18,7 +18,7 @@ func NewUserService(repo port.UserRepository) *UserService {
 	return &UserService{repo: repo}
 }
 
-func (s *UserService) CreateTenantAdminUser(ctx context.Context, req dto.CreateAdminUserRequest) (*domain.User, error) {
+func (s *UserService) CreateTenantAdminUser(ctx context.Context, req dto.CreateTenantAdminUserRequest) (*domain.User, error) {
 
 	tempPassword, err := domain.GenerateTempPassword()
 	if err != nil {
@@ -30,7 +30,7 @@ func (s *UserService) CreateTenantAdminUser(ctx context.Context, req dto.CreateA
 		return nil, err
 	}
 
-	user, err := domain.NewTenantAdminUser(req.UserType, req.Email, req.FullName, *pwd)
+	user, err := domain.NewTenantAdminUser(domain.UserTypeTenantAdmin, req.Email, req.FullName, *pwd, req.TenantID)
 	if err != nil {
 		return nil, err
 	}
@@ -51,7 +51,7 @@ func (s *UserService) CreateSuperAdmin(ctx context.Context, req dto.CreateSuperA
 		return nil, err
 	}
 
-	user, err := domain.NewTenantAdminUser(domain.UserTypePlatformAdmin, req.Email, req.FullName, *pwd)
+	user, err := domain.NewSuperAdmin(domain.UserTypePlatformAdmin, req.Email, req.FullName, *pwd)
 	if err != nil {
 		return nil, err
 	}

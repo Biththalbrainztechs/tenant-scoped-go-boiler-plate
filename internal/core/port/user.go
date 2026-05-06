@@ -12,6 +12,6 @@ type UserRepository interface {
 }
 
 type UserService interface {
-	CreateTenantAdminUser(ctx context.Context, req dto.CreateAdminUserRequest) (*domain.User, error)
+	CreateTenantAdminUser(ctx context.Context, req dto.CreateTenantAdminUserRequest) (*domain.User, error)
 	CreateSuperAdmin(ctx context.Context, req dto.CreateSuperAdminRequest) (*domain.User, error)
 }

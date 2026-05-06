@@ -49,7 +49,7 @@ type User struct {
 	LastLoginAt       *time.Time
 }
 
-func NewTenantAdminUser(userType UserType, email, fullName string, pwd valueobjects.Password) (*User, error) {
+func NewTenantAdminUser(userType UserType, email, fullName string, pwd valueobjects.Password, tenantID uuid.UUID) (*User, error) {
 	if email == "" {
 		return nil, fmt.Errorf("email is required for admin users")
 	}
@@ -63,6 +63,7 @@ func NewTenantAdminUser(userType UserType, email, fullName string, pwd valueobje
 	}
 
 	return &User{
+		TenantID:          tenantID,
 		Email:             &email,
 		FullName:          name,
 		UserType:          userType,

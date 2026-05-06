@@ -31,7 +31,7 @@ func (h *UserHandler) CreateAdminUser(ctx *gin.Context) {
 	// 	return
 	// }
 
-	var req dto.CreateAdminUserRequest
+	var req dto.CreateTenantAdminUserRequest
 	if err := ctx.ShouldBindJSON(&req); err != nil {
 		validationError(ctx, err)
 		return

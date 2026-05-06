@@ -10,10 +10,10 @@ type CreateSuperAdminRequest struct {
 	FullName string `json:"full_name" binding:"required"`
 	Password string `json:"password" binding:"required"`
 }
-type CreateAdminUserRequest struct {
-	Email    string          `json:"email"     binding:"required,email"`
-	FullName string          `json:"full_name" binding:"required"`
-	UserType domain.UserType `json:"user_type" binding:"required,oneof=tenant_admin platform_admin"`
+type CreateTenantAdminUserRequest struct {
+	Email    string    `json:"email"     binding:"required,email"`
+	FullName string    `json:"full_name" binding:"required"`
+	TenantID uuid.UUID `json:"tenant_id"`
 }
 type ChangePasswordRequest struct {
 	NewPassword     string `json:"new_password"     binding:"required,min=8"`

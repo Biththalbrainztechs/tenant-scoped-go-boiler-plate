@@ -12,7 +12,7 @@ type OnboardingStatus string
 type PaymentSchedule string
 
 const (
-	DefaultComissionRate ComissionRate = "8%"
+	DefaultComissionRate ComissionRate = "8"
 )
 
 const (
@@ -39,6 +39,7 @@ type Tenant struct {
 	ContactPersonName          *string
 	CreatedAt                  time.Time
 	UpdatedAt                  time.Time
+	CreatedBy                  uuid.UUID
 }
 
 func NewTenant(
@@ -73,5 +74,6 @@ func NewTenant(
 		ContactEmail:               contactEmail,
 		ContactPhone:               contactPhone,
 		ContactPersonName:          contactPersonName,
+		CreatedBy:                  uuid.MustParse("6acdfb46-1ef6-4c4f-a29c-1ac4b5891230"),
 	}, nil
 }

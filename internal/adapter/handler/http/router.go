@@ -35,6 +35,7 @@ func NewRouter(config *config.Container,
 	superAdmin := api.Group("/admin")
 	{
 		superAdmin.POST("/onboard/tenant-admin", userHandler.CreateAdminUser)
+		superAdmin.POST("/onboard/tenant", TenantHandler.CreateTenant)
 		// superAdmin.POST("/onboard-tenant", tenantHandler.CreateTenant)
 
 	}
