@@ -1,43 +1,61 @@
 package repository
 
-// import (
-// 	"internal/adapter/storage/postgres"
-// )
+import (
+	"context"
+	"fmt"
 
-// type UserRepository struct {
-// 	DB *postgres.DB
-// }
+	"github.com/BrainzTechs/venue_management_go_backend/internal/adapter/storage/postgres"
+	"github.com/BrainzTechs/venue_management_go_backend/internal/core/domain"
+)
 
-// func NewUserRepository(db *postgres.DB) *UserRepository {
-// 	return &UserRepository{DB: db}
-// }
+type UserRepository struct {
+	DB *postgres.DB
+}
 
-// func (ur *UserRepository) CreateUser(ctx context.Context, user *domain.UserAggregate) (*domain.UserAggregate, error) {
-// 	query, args, err := sq.
-// 		Insert("\"users\"").
-// 		Columns("id", "username", "password", "role_id", "created_at", "updated_at").
-// 		Values(uuid.New(), user.User.UserName, user.User.Password, user.User.RoleId, time.Now(), time.Now()).
-// 		Suffix("RETURNING id, username, password, role_id, created_at, updated_at").
-// 		PlaceholderFormat(sq.Dollar).
-// 		ToSql()
+func NewUserRepository(db *postgres.DB) *UserRepository {
+	return &UserRepository{DB: db}
+}
 
-// 	if err != nil {
-// 		return nil, err
-// 	}
-// 	err = ur.DB.QueryRow(ctx, query, args...).Scan(
-// 		&user.User.ID,
-// 		&user.User.UserName,
-// 		&user.User.Password,
-// 		&user.User.RoleId,
-// 		&user.User.CreatedAt,
-// 		&user.User.UpdatedAt,
-// 	)
+func (r *UserRepository) CreateUser(ctx context.Context, in *domain.User) (*domain.User, error) {
+	query, args, err := r.DB.QueryBuilder.
+		Insert("users").
+		Columns(
+			"phone",
+			"email",
+			"full_name",
+			"username",
+			"user_type",
+			"password_hash",
+			"is_password_expired",
+			"tenant_id",
+		).
+		Values(
+			in.Phone,
+			in.Email,
+			in.FullName,
+			in.UserName,
+			in.UserType,
+			in.Password.Hash(),
+			in.IsPasswordExpired,
+			in.TenantID,
+		).
+		Suffix(`RETURNING
+			id, email, full_name, user_type`).
+		ToSql()
+	if err != nil {
+		return nil, fmt.Errorf("UserRepo.CreateUser build: %w", err)
+	}
 
-// 	if err != nil {
-// 		if pgErr, ok := err.(*pgconn.PgError); ok && pgErr.Code == "23505" {
-// 			return nil, domain.ErrExisitingEmail
-// 		}
-// 	}
-// 	return user, nil
+	var u domain.User
+	err = r.DB.QueryRow(ctx, query, args...).Scan(
+		&u.ID,
+		&u.Email,
+		&u.FullName,
+		&u.UserType,
+	)
+	if err != nil {
+		return nil, fmt.Errorf("UserRepo.CreateUser scan: %w", err)
+	}
 
-// }
+	return &u, nil
+}
