@@ -1,6 +1,6 @@
 -- +goose Up
 -- +goose StatementBegin
-CREATE TABLE tenants (
+   CREATE TABLE tenants (
     id                              UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
     legal_name                      TEXT        NOT NULL,
     trade_name                      TEXT,
@@ -15,10 +15,11 @@ CREATE TABLE tenants (
     contact_email                   TEXT        NOT NULL,
     contact_phone                   TEXT        NOT NULL,
     contact_person_name             TEXT,
+    created_by                      UUID NOT NULL,
     created_at                      TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at                      TIMESTAMPTZ NOT NULL DEFAULT now()
 );
- 
+
 CREATE INDEX idx_tenants_onboarding_status ON tenants(onboarding_status);
 CREATE INDEX idx_tenants_pan_number        ON tenants(pan_number);
 
